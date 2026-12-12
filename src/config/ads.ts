@@ -7,7 +7,7 @@
  * - 다른 광고 그룹으로 바꿔야 하면 아래 두 방법 중 하나만 하면 돼요.
  *   1) `.env.local` 같은 파일에 VITE_TOSS_BANNER_AD_GROUP_ID / VITE_TOSS_INTERSTITIAL_AD_GROUP_ID를 넣고 다시 빌드
  *   2) 이 파일의 기본값 문자열을 바꾸려는 ID로 교체
- * - 테스트용 ID(ait-ad-test-…)는 이 앱에서 쓰지 않아요. 실제 ID로만 확인·배포해 주세요.
+ * - 테스트용 광고 ID는 이 앱에 두지 않아요. 실제 ID로만 확인·배포해 주세요.
  *   실제 ID는 토스 앱 안에서만 동작해요. (일반 브라우저·devtools 목에서는 광고가 붙지 않아요)
  */
 
