@@ -18,7 +18,7 @@ export function Setup({ onStart, init }: { onStart: (names: string[], outcomes: 
     setErr(""); onStart(p.names, p.outcomes);
   };
   return (
-    <Page title="사다리 게임" desc="점심·커피·당번을 공정하게 정해 보세요. 결과는 사다리를 타며 하나씩 공개돼요.">
+    <Page title="간편 사다리 추첨" desc="점심·커피·당번을 공정하게 정해 보세요. 결과는 사다리를 타며 하나씩 공개돼요.">
       <div className="tip">
         {PRESETS.map(([l, a, b]) => <button key={l} onClick={() => { setNames(a); setOuts(b); setErr(""); }}>{l}</button>)}
       </div>
