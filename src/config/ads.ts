@@ -1,13 +1,14 @@
 /**
  * 앱인토스 인앱 광고 설정 (광고 그룹 ID를 관리하는 단일 지점)
  *
- * - 콘솔에서 실제 광고 그룹 ID를 발급받기 전까지는 앱인토스 공식 테스트 ID를 기본값으로 써요.
- *   배너(리스트형): ait-ad-test-banner-id
- *   전면형: ait-ad-test-interstitial-id
- * - 실제 ID를 발급받으면 아래 두 방법 중 하나만 하면 돼요.
+ * - 기본값은 앱인토스 콘솔 > 광고에서 발급받은 실제(live) 광고 그룹 ID예요.
+ *   배너(리스트형) `사다리_배너`   → ait.v2.live.b1432c21e9dd450a
+ *   전면형        `사다리_전면형` → ait.v2.live.ad097af8b38540e9
+ * - 다른 광고 그룹으로 바꿔야 하면 아래 두 방법 중 하나만 하면 돼요.
  *   1) `.env.local` 같은 파일에 VITE_TOSS_BANNER_AD_GROUP_ID / VITE_TOSS_INTERSTITIAL_AD_GROUP_ID를 넣고 다시 빌드
- *   2) 이 파일의 기본값 문자열을 실제 ID로 교체
- * - 테스트 ID가 아닌 실제 ID로는 테스트하지 마세요. (광고 운영 정책 위반으로 제재될 수 있어요)
+ *   2) 이 파일의 기본값 문자열을 바꾸려는 ID로 교체
+ * - 테스트용 ID(ait-ad-test-…)는 이 앱에서 쓰지 않아요. 실제 ID로만 확인·배포해 주세요.
+ *   실제 ID는 토스 앱 안에서만 동작해요. (일반 브라우저·devtools 목에서는 광고가 붙지 않아요)
  */
 
 type AdEnv = Record<string, string | undefined>;
@@ -28,10 +29,10 @@ function readValue(value: unknown): string | undefined {
 const env = readEnv();
 
 export const AD_GROUP_IDS = {
-  /** 리스트형 배너 광고 그룹 ID */
-  banner: readValue(env.VITE_TOSS_BANNER_AD_GROUP_ID) ?? "ait-ad-test-banner-id",
-  /** 전면형 광고 그룹 ID */
-  interstitial: readValue(env.VITE_TOSS_INTERSTITIAL_AD_GROUP_ID) ?? "ait-ad-test-interstitial-id",
+  /** 리스트형 배너 광고 그룹 ID (콘솔: 사다리_배너) */
+  banner: readValue(env.VITE_TOSS_BANNER_AD_GROUP_ID) ?? "ait.v2.live.b1432c21e9dd450a",
+  /** 전면형 광고 그룹 ID (콘솔: 사다리_전면형) */
+  interstitial: readValue(env.VITE_TOSS_INTERSTITIAL_AD_GROUP_ID) ?? "ait.v2.live.ad097af8b38540e9",
 } as const;
 
 /** 전면 광고를 다시 노출하기까지의 최소 간격 (같은 사람에게 너무 자주 보여 주지 않도록 3분) */

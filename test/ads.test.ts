@@ -10,11 +10,17 @@ import {
 } from "../src/config/ads";
 import { createInterstitialGate, shouldBlockInterstitial } from "../src/ads/interstitialGate";
 
-test("광고 그룹 ID: 환경변수가 없으면 앱인토스 공식 테스트 ID를 써요", () => {
+test("광고 그룹 ID: 환경변수가 없으면 콘솔에서 발급한 실제(live) 광고 그룹 ID를 써요", () => {
   // 이 테스트는 VITE_TOSS_* 환경변수가 없는 상태(로컬·CI 기본)를 기준으로 해요.
   if (process.env.VITE_TOSS_BANNER_AD_GROUP_ID || process.env.VITE_TOSS_INTERSTITIAL_AD_GROUP_ID) return;
-  assert.equal(AD_GROUP_IDS.banner, "ait-ad-test-banner-id");
-  assert.equal(AD_GROUP_IDS.interstitial, "ait-ad-test-interstitial-id");
+  // 사다리_배너 / 사다리_전면형 (앱인토스 콘솔 > 광고 > 광고 그룹)
+  assert.equal(AD_GROUP_IDS.banner, "ait.v2.live.b1432c21e9dd450a");
+  assert.equal(AD_GROUP_IDS.interstitial, "ait.v2.live.ad097af8b38540e9");
+});
+
+test("광고 그룹 ID는 실제(live) ID 형식을 따라요", () => {
+  assert.match(AD_GROUP_IDS.banner, /^ait\.v2\.live\.[0-9a-f]{16}$/);
+  assert.match(AD_GROUP_IDS.interstitial, /^ait\.v2\.live\.[0-9a-f]{16}$/);
 });
 
 test("광고 규격: 배너 높이 102px, 전면 쿨다운 3분", () => {

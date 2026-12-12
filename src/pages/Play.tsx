@@ -42,6 +42,11 @@ export function Play({ ladder, onReshuffle, onBack, onRoundComplete }: PlayProps
 
   return (
     <Page title="이름을 눌러 사다리를 타세요" desc="한 명씩 눌러 결과를 공개하거나 모두 한 번에 공개할 수 있어요.">
+      {/* 전면 광고 사전 안내: 광고가 나오는 시점(한 판의 결과가 모두 공개될 때)을 조작 전에 미리 알려요. */}
+      <p className="adnotice" role="note">
+        <span className="adbadge">광고 안내</span>
+        <span>‘모두 공개’를 누르거나 마지막 이름의 결과를 공개하면 짧은 광고가 표시될 수 있어요.</span>
+      </p>
       <div className="chips">
         {ladder.names.map((nm, i) => (
           <button key={nm} className={"chip" + (revealed[i] ? " done" : "")} disabled={revealed[i] || running !== null} onClick={() => start(i)}>{nm}</button>
@@ -49,7 +54,11 @@ export function Play({ ladder, onReshuffle, onBack, onRoundComplete }: PlayProps
       </div>
       <div className="ladderbox"><LadderCanvas ladder={ladder} revealed={revealed} running={running} onDone={done} /></div>
       <div className="row2">
-        <button className="sub" onClick={all} disabled={finished}>모두 공개</button>
+        {/* 결과를 한 번에 다 공개하는 버튼에도 광고 안내를 붙여, 누르기 직전에 알 수 있게 해요. */}
+        <button className="sub sub-stack" onClick={all} disabled={finished}>
+          <span>모두 공개</span>
+          <em className="adsub">광고 안내</em>
+        </button>
         <button className="sub" onClick={reshuffle}>사다리 다시 만들기</button>
         <button className="sub" onClick={onBack}>처음으로</button>
       </div>
