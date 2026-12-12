@@ -1,9 +1,17 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Ladder } from "../ladder/logic";
 import { LadderCanvas } from "./LadderCanvas";
 import { Page } from "../ui/parts";
 
-export function Play({ ladder, onReshuffle, onBack }: { ladder: Ladder; onReshuffle: () => void; onBack: () => void }) {
+type PlayProps = {
+  ladder: Ladder;
+  onReshuffle: () => void;
+  onBack: () => void;
+  /** 한 판의 결과가 모두 공개된 직후 한 번 불려요. (전면형 광고 노출 지점) */
+  onRoundComplete?: () => void;
+};
+
+export function Play({ ladder, onReshuffle, onBack, onRoundComplete }: PlayProps) {
   const n = ladder.names.length;
   const [revealed, setRevealed] = useState<boolean[]>(() => Array(n).fill(false));
   const [running, setRunning] = useState<number | null>(null);
@@ -22,6 +30,15 @@ export function Play({ ladder, onReshuffle, onBack }: { ladder: Ladder; onReshuf
   };
   const reshuffle = () => { setRevealed(Array(n).fill(false)); setRunning(null); setQueue([]); onReshuffle(); };
   const finished = revealed.every(Boolean);
+
+  // 전면형 광고는 "한 판이 끝나 결과를 확인하는 시점"에만, 한 판당 한 번 불러요.
+  // 광고를 부르는 일이 게임 상태 변경을 막지 않도록 effect에서 알림만 던져요.(fire-and-forget)
+  const announcedRef = useRef(false);
+  useEffect(() => {
+    if (!finished || announcedRef.current) return;
+    announcedRef.current = true;
+    onRoundComplete?.();
+  }, [finished, onRoundComplete]);
 
   return (
     <Page title="이름을 눌러 사다리를 타세요" desc="한 명씩 눌러 결과를 공개하거나 모두 한 번에 공개할 수 있어요.">

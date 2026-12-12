@@ -1,7 +1,48 @@
 # 사다리 게임 (앱인토스 미니앱)
-순수 클라이언트 앱(서버·저장 없음). React + Vite. 생활 법정 계산기 때와 같은 순서로 진행하세요.
 
-1. 이 폴더에서 `npm install`, `npm test`(4개 통과), `npm run dev`로 확인
-2. `npm install @apps-in-toss/web-framework` 후 `npx ait init` → 생성된 설정 파일의 appName을 콘솔에 등록한 값과 동일하게, webBundleDir은 `dist`
-3. `npm run build` → 번들 업로드 → 토스 앱에서 테스트 → 검수 요청
-4. 콘솔 등록 문구는 "친구·동료와 점심/커피/당번을 정하는 도구"로 쓰고, '내기·돈·복불복 사행' 표현은 피하세요.
+순수 클라이언트 앱입니다. 서버·저장 없이 이 기기에서만 사다리를 만들고, 결과는 사다리를 타며 하나씩 공개돼요.
+React 19 + Vite 6 + `@apps-in-toss/web-framework` 3.13.
+
+## 개발 · 검증
+
+```bash
+npm install
+npm run dev        # vite dev (앱인토스 SDK는 devtools 목이 흉내 냅니다)
+npm run typecheck  # tsc --noEmit
+npm test           # node:test (사다리 로직 4개 + 광고 설정/게이트 5개)
+npm run build      # vite build && ait build  →  ladder-pick.ait 생성
+npm run deploy     # ait deploy (콘솔 업로드)
+```
+
+## 앱인토스 등록 정보
+
+- 설정 파일: `apps-in-toss.config.ts`
+  - `appName: 'ladder-pick'` — **앱인토스 콘솔에 등록한 appName과 글자 하나까지 같아야 합니다.** 다르면 콘솔 값으로 고쳐 주세요.
+  - `webBundleDir: 'dist'` (Vite 빌드 산출물 폴더)
+  - 내비게이션 바: 뒤로가기·제목 사용, 홈 버튼 없음, 라이트 테마
+  - 웹뷰: 바운스·당겨서 새로고침 끔(한 화면 게임)
+- 브랜드명·아이콘·검수 문구는 콘솔에서 관리합니다. 등록 문구는 "친구·동료와 점심/커피/당번을 정하는 도구"로 쓰고, '내기·돈·복불복 사행' 표현은 피하세요.
+- 하단 Safe Area는 `SafeArea.get()` / `SafeArea.subscribe()`로 읽어 앱 셸 하단 여백에 적용하고, 일반 브라우저(값을 못 읽는 환경)에서는 20px로 대체합니다.
+
+## 인앱 광고
+
+| 지점 | 방식 | 파일 |
+| --- | --- | --- |
+| 화면 맨 아래(Safe Area 위) | 리스트형 배너 100% × 102px | `src/components/AdBanner.tsx` |
+| 한 판의 결과가 모두 공개된 직후(한 판당 1회, 3분 쿨다운) | 전면형 | `src/ads/useFullScreenAd.ts`, `src/pages/Play.tsx` |
+
+### 광고 그룹 ID 바꾸는 방법
+
+기본값은 앱인토스 공식 테스트 ID(`ait-ad-test-banner-id`, `ait-ad-test-interstitial-id`)입니다.
+콘솔 > 광고에서 실제 ID를 발급받으면 둘 중 하나만 하면 됩니다.
+
+1. `.env.example`을 `.env.local`로 복사해 값을 채우고 다시 빌드
+   ```bash
+   VITE_TOSS_BANNER_AD_GROUP_ID=ait-...
+   VITE_TOSS_INTERSTITIAL_AD_GROUP_ID=ait-...
+   ```
+2. 또는 `src/config/ads.ts`의 기본값 문자열을 실제 ID로 교체
+
+테스트 ID가 아닌 실제 ID로 테스트하지 마세요. (광고 운영 정책 위반으로 제재될 수 있습니다.)
+광고가 없거나 실패하면(미지원·초기화 실패·재고 부족 1003·제한된 지면 1005·네트워크 오류) 배너 영역은
+빈 박스 없이 숨겨지고, 전면 광고는 조용히 건너뛰어 게임 동작을 막지 않습니다.
