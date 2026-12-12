@@ -10,14 +10,14 @@ npm install
 npm run dev        # vite dev (앱인토스 SDK는 devtools 목이 흉내 냅니다)
 npm run typecheck  # tsc --noEmit
 npm test           # node:test (사다리 로직 4개 + 광고 설정/게이트 5개)
-npm run build      # vite build && ait build  →  ladder-game-kr.ait 생성
+npm run build      # vite build && ait build  →  ladder-pick-tool.ait 생성
 npm run deploy     # ait deploy (콘솔 업로드)
 ```
 
 ## 앱인토스 등록 정보
 
 - 설정 파일: `apps-in-toss.config.ts`
-  - `appName: 'ladder-game-kr'` — **앱인토스 콘솔에 등록한 appName과 글자 하나까지 같아야 합니다.** 다르면 콘솔 값으로 고쳐 주세요.
+  - `appName: 'ladder-pick-tool'` — **앱인토스 콘솔에 등록한 appName과 글자 하나까지 같아야 합니다.** 다르면 콘솔 값으로 고쳐 주세요.
   - `webBundleDir: 'dist'` (Vite 빌드 산출물 폴더)
   - 내비게이션 바: 뒤로가기·제목 사용, 홈 버튼 없음, 라이트 테마
   - 웹뷰: 바운스·당겨서 새로고침 끔(한 화면 게임)
