@@ -9,7 +9,7 @@ React 19 + Vite 6 + `@apps-in-toss/web-framework` 3.13.
 npm install
 npm run dev        # vite dev (앱인토스 SDK는 devtools 목이 흉내 냅니다)
 npm run typecheck  # tsc --noEmit
-npm test           # node:test (사다리 로직 4개 + 광고 설정/게이트 6개)
+npm test           # node:test (사다리 로직 4개 + 광고 설정/게이트/사전 안내 조건 8개)
 npm run build      # vite build && ait build  →  ladder-pick-tool.ait 생성
 npm run deploy     # ait deploy (콘솔 업로드)
 ```
@@ -36,8 +36,11 @@ npm run deploy     # ait deploy (콘솔 업로드)
 전면 광고는 **한 판의 결과가 모두 공개되는 순간**(‘모두 공개’ 버튼 또는 마지막 이름 공개)에 한 번 나옵니다.
 심사에서 "유저가 예상하기 어려운 시점에 광고가 노출된다"는 사유로 반려되지 않도록, 광고가 나오는 화면에 미리 알리는 문구를 둡니다.
 
-- 게임 화면 상단 안내 줄(`.adnotice`): `광고 안내` 배지 + "‘모두 공개’를 누르거나 마지막 이름의 결과를 공개하면 짧은 광고가 표시될 수 있어요."
-- ‘모두 공개’ 버튼 라벨 아래 배지(`.adsub`): `광고 안내`
+- **참여자 버튼 영역 바로 위** 안내 줄(`.adnotice`, `.chipsarea`): `광고 안내` 배지 + "마지막 참여자를 선택하거나 ‘모두 공개’를 누르면 짧은 광고가 표시될 수 있어요."
+  (참여자 이름 버튼 바로 위에 붙여, 이름을 누르기 전에 화면에서 먼저 읽히게 합니다.)
+- **미공개 참여자가 딱 1명만 남은 상태의 그 버튼**에 이름 아래 배지(`.chip-ad` + `.adsub`): `광고 안내`
+  (그 버튼을 누르면 한 판이 끝나 전면 광고가 바로 이어질 수 있는 유일한 버튼입니다. 조건은 `src/ads/interstitialNotice.ts`의 `interstitialNoticeIndex()`로 계산하고 `test/ads.test.ts`에서 검증합니다.)
+- ‘모두 공개’ 버튼 라벨 아래 배지(`.sub-stack` + `.adsub`): `광고 안내`
 
 광고 지점이나 문구를 바꿔 문구가 실제 노출 지점과 어긋나게 되면, 안내 문구도 같이 맞춰 주세요.
 

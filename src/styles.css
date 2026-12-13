@@ -39,8 +39,15 @@ h1 { font-size: 24px; line-height: 1.35; margin: 8px 0 8px; letter-spacing: -0.0
 .notes p { margin: 6px 0 0; color: var(--sub); font-size: 12px; line-height: 1.5; }
 .foot { margin-top: 28px; color: var(--sub); font-size: 12px; line-height: 1.55; }
 .foot p { margin: 4px 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; }
-.chip { padding: 10px 14px; border: 0; border-radius: 999px; background: var(--card); font: inherit; font-size: 15px; font-weight: 600; color: var(--text); }
+/* 참여자 버튼 묶음: 광고 안내 줄이 버튼과 한 덩어리로 보이도록 간격을 붙여 둠 */
+.chipsarea { margin: 12px 0 8px; }
+.chips { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 0; }
+.chip { padding: 10px 14px; border: 0; border-radius: 999px; background: var(--card); font: inherit; font-size: 15px; font-weight: 600; color: var(--text); text-align: center; }
+/* 마지막 참여자(= 누르면 전면 광고가 이어질 수 있는 버튼)에만 '광고 안내' 배지를 붙여요.
+   배지가 붙은 버튼만 두 줄이 되고, 같은 줄의 다른 버튼은 위 stretch로 높이가 맞춰져 들쭉날쭉하지 않아요. */
+.chip.chip-ad { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px 14px; background: #dfeeff; box-shadow: inset 0 0 0 1.5px #9ec9ff; }
+/* 바탕이 파란 버튼 위에서도 배지가 묻히지 않게 흰 바탕 + 파란 경계로 띄움 */
+.chip-ad .adsub { background: #fff; box-shadow: inset 0 0 0 1px #9ec9ff; }
 .chip.done { background: #e8f3ff; color: var(--primary-dark); }
 .chip:disabled { opacity: .5; }
 .ladderbox { margin-top: 8px; border-radius: 16px; background: var(--card); padding: 8px 0; }
@@ -51,7 +58,7 @@ h1 { font-size: 24px; line-height: 1.35; margin: 8px 0 8px; letter-spacing: -0.0
 .sub-stack { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 10px 8px; }
 .adsub { font-style: normal; padding: 1px 7px; border-radius: 999px; background: #e8f3ff; color: var(--primary-dark); font-size: 10px; font-weight: 700; line-height: 1.4; }
 /* 전면 광고 사전 안내 줄: 광고가 나오는 지점을 누르기 전에 화면에서 먼저 읽히게 함 */
-.adnotice { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin: 0 0 8px; padding: 10px 12px; border-radius: 12px; background: #f2f8ff; font-size: 13px; line-height: 1.45; color: #4e5968; }
+.adnotice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 6px; padding: 8px 12px; border-radius: 12px; background: #f2f8ff; font-size: 13px; line-height: 1.45; color: #4e5968; }
 .adbadge { flex-shrink: 0; padding: 2px 7px; border-radius: 999px; background: #e8f3ff; color: var(--primary-dark); font-size: 11px; font-weight: 700; line-height: 1.45; }
 .reslist { margin: 16px 0 0; padding: 0; list-style: none; }
 .reslist li { display: flex; justify-content: space-between; padding: 12px 4px; border-top: 1px solid var(--line); font-size: 15px; }

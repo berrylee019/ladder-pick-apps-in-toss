@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Ladder } from "../ladder/logic";
 import { LadderCanvas } from "./LadderCanvas";
+import { ParticipantChips } from "../components/ParticipantChips";
 import { Page } from "../ui/parts";
 
 type PlayProps = {
@@ -31,6 +32,9 @@ export function Play({ ladder, onReshuffle, onBack, onRoundComplete }: PlayProps
   const reshuffle = () => { setRevealed(Array(n).fill(false)); setRunning(null); setQueue([]); onReshuffle(); };
   const finished = revealed.every(Boolean);
 
+  // 미공개 참여자가 딱 1명만 남으면 그 버튼을 누르는 순간 한 판이 끝나 전면 광고가 바로 이어질 수 있어요.
+  // 그 버튼에만 '광고 안내' 배지를 보여 주는 일은 ParticipantChips가 interstitialNoticeIndex()로 판단해요.
+
   // 전면형 광고는 "한 판이 끝나 결과를 확인하는 시점"에만, 한 판당 한 번 불러요.
   // 광고를 부르는 일이 게임 상태 변경을 막지 않도록 effect에서 알림만 던져요.(fire-and-forget)
   const announcedRef = useRef(false);
@@ -42,16 +46,8 @@ export function Play({ ladder, onReshuffle, onBack, onRoundComplete }: PlayProps
 
   return (
     <Page title="이름을 눌러 사다리를 타세요" desc="한 명씩 눌러 결과를 공개하거나 모두 한 번에 공개할 수 있어요.">
-      {/* 전면 광고 사전 안내: 광고가 나오는 시점(한 판의 결과가 모두 공개될 때)을 조작 전에 미리 알려요. */}
-      <p className="adnotice" role="note">
-        <span className="adbadge">광고 안내</span>
-        <span>‘모두 공개’를 누르거나 마지막 이름의 결과를 공개하면 짧은 광고가 표시될 수 있어요.</span>
-      </p>
-      <div className="chips">
-        {ladder.names.map((nm, i) => (
-          <button key={nm} className={"chip" + (revealed[i] ? " done" : "")} disabled={revealed[i] || running !== null} onClick={() => start(i)}>{nm}</button>
-        ))}
-      </div>
+      {/* 참여자 버튼 영역: 광고 안내를 버튼 바로 위에 붙여, 이름을 누르기 전에 광고 노출 가능성을 읽게 해요. */}
+      <ParticipantChips names={ladder.names} revealed={revealed} running={running} onPick={start} />
       <div className="ladderbox"><LadderCanvas ladder={ladder} revealed={revealed} running={running} onDone={done} /></div>
       <div className="row2">
         {/* 결과를 한 번에 다 공개하는 버튼에도 광고 안내를 붙여, 누르기 직전에 알 수 있게 해요. */}
