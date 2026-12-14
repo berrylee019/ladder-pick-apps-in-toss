@@ -9,7 +9,7 @@
     "deploy": "ait deploy",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test test/logic.test.ts test/ads.test.ts"
+    "test": "tsx --test test/logic.test.ts test/ads.test.ts test/tossGrowth.test.ts"
   },
   "dependencies": {
     "@apps-in-toss/web-framework": "^3.13.0",

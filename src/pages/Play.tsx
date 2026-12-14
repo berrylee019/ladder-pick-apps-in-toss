@@ -3,6 +3,7 @@ import { Ladder } from "../ladder/logic";
 import { LadderCanvas } from "./LadderCanvas";
 import { ParticipantChips } from "../components/ParticipantChips";
 import { Page } from "../ui/parts";
+import { scheduleReviewOnce, trackEvent } from "../analytics/tossGrowth";
 
 type PlayProps = {
   ladder: Ladder;
@@ -41,8 +42,12 @@ export function Play({ ladder, onReshuffle, onBack, onRoundComplete }: PlayProps
   useEffect(() => {
     if (!finished || announcedRef.current) return;
     announcedRef.current = true;
+    // 핵심 지표: 한 판이 끝나 결과가 모두 공개된 것만 남겨요. (참여자 이름은 보내지 않아요)
+    trackEvent("ladder_result_revealed", { participant_count: n });
+    // 리뷰 요청은 전면 광고가 뜨는 이 순간을 피해 잠깐 뒤에, 세션에 한 번만 시도해요.
+    scheduleReviewOnce("ladder_result_revealed");
     onRoundComplete?.();
-  }, [finished, onRoundComplete]);
+  }, [finished, onRoundComplete, n]);
 
   return (
     <Page title="이름을 눌러 사다리를 타세요" desc="한 명씩 눌러 결과를 공개하거나 모두 한 번에 공개할 수 있어요.">
