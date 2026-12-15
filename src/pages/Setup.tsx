@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MAX_N, MIN_N, parseInputs } from "../ladder/logic";
 import { ErrorBox, Page } from "../ui/parts";
+import { HomeScreenShareCard } from "../components/HomeScreenShareCard";
 
 const PRESETS: [string, string, string][] = [
   ["커피 내기(음료)", "민수, 지영, 철수, 수진", "커피 사기"],
@@ -34,6 +35,9 @@ export function Setup({ onStart, init }: { onStart: (names: string[], outcomes: 
       {err && <ErrorBox message={err} />}
       <button className="cta" onClick={go}>사다리 만들기</button>
       <footer className="foot"><p>사다리는 이 기기에서 무작위로 만들어지며 입력한 이름·결과는 저장되거나 전송되지 않아요.</p></footer>
+
+      {/* 홈 화면 추가·공유 안내: 설정한 뒤 내려가다 만나는 맨 아래 카드예요. (자동 팝업 아님) */}
+      <HomeScreenShareCard />
     </Page>
   );
 }
